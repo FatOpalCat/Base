@@ -1,1 +1,192 @@
 index.html
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BaseFinder</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #101820;
+
+  color: white;
+
+}
+
+header {
+
+  background: #18352c;
+
+  padding: 24px 18px;
+
+  text-align: center;
+
+}
+
+header h1 { margin: 0; font-size: 30px; }
+
+header p { color: #cbd5d0; }
+
+main { padding: 20px; }
+
+input {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border-radius: 10px;
+
+  border: none;
+
+  font-size: 17px;
+
+  margin-bottom: 15px;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 15px;
+
+  background: #287653;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+}
+
+.map {
+
+  margin-top: 20px;
+
+  min-height: 350px;
+
+  background: #26352e;
+
+  border: 2px solid #527260;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 20px;
+
+  color: #d5e4da;
+
+}
+
+#result { margin-top: 20px; }
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>BaseFinder</h1>
+
+  <p>MCAS Iwakuni Building Navigation</p>
+
+</header>
+
+<main>
+
+  <h2>Find a Building</h2>
+
+  <input
+
+    id="search"
+
+    type="search"
+
+    placeholder="Enter building number..."
+
+  >
+
+  <button onclick="searchBuilding()">
+
+    Search Building
+
+  </button>
+
+  <div id="result"></div>
+
+  <div class="map">
+
+    <div>
+
+      <h2>Base Map</h2>
+
+      <p>Your MCAS Iwakuni map will appear here.</p>
+
+      <p>Building locations and navigation will be added next.</p>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+
+function searchBuilding() {
+
+  const number = document.getElementById("search").value.trim();
+
+  const result = document.getElementById("result");
+
+  if (!number) {
+
+    result.innerHTML = "<p>Enter a building number.</p>";
+
+    return;
+
+  }
+
+  result.innerHTML =
+
+    "<p>Building " + number +
+
+    " will be added to the BaseFinder database.</p>";
+
+}
+
+</script>
+
+</body>
+
+</html>
